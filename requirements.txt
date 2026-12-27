@@ -1,4 +1,2 @@
-yt-dlp
+yt-dlp[default]
 Pillow
-tk
-pyinstaller

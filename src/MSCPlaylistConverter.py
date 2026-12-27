@@ -11,8 +11,8 @@ import shutil
 import tkinter as tk
 from tkinter import ttk, messagebox, filedialog
 from tkinter.scrolledtext import ScrolledText
-import yt_dlp
 from PIL import Image
+from ytdlp_updater import yt_dlp
 
 try:
     import winreg
@@ -20,7 +20,7 @@ except ImportError:
     winreg = None
 
 # Application constants
-APP_VERSION = "2.3"
+APP_VERSION = "2.5"
 
 # Audio encoding settings
 HIGH_QUALITY_BITRATE = "320k"
@@ -93,6 +93,7 @@ def setup_logging():
     return logger
 
 logger = setup_logging()
+yt_dlp.start()
 
 def resource_path(relative_path):
     """Get absolute path to resource file."""
@@ -101,6 +102,11 @@ def resource_path(relative_path):
     except Exception:
         base_path = os.path.abspath(os.path.join(os.path.dirname(__file__), 'resources'))
     return os.path.join(base_path, relative_path)
+
+# YouTube needs a JavaScript runtime; use the bundled QuickJS
+if sys.platform == "win32":
+    for opts in (BASE_YDL_OPTS, EXTRACT_OPTS, DOWNLOAD_OPTS, SEARCH_OPTS):
+        opts['js_runtimes'] = {'quickjs': {'path': resource_path(os.path.join('quickjs', 'qjs.exe'))}}
 
 def get_steam_path():
     """Retrieve Steam installation path from Windows registry."""
@@ -918,7 +924,7 @@ class MSCPlaylistGUI:
                         filepath, title, thumbnail = download_track(media_url, os.path.join(out_folder, f"track{track_idx}"))
                         info = None
                         try:
-                            with yt_dlp.YoutubeDL({'quiet': True}) as ydl:
+                            with yt_dlp.YoutubeDL(BASE_YDL_OPTS) as ydl:
                                 info = ydl.extract_info(media_url, download=False)
                         except Exception:
                             pass
