@@ -19,6 +19,9 @@ MSC Playlist Converter is a Python tool I made using AI designed to simplify the
 - **CD1/CD2/CD3**: Creates custom CDs with cover art support
 - **Single Track Mode**: When downloading individual tracks, they're added to existing collections
 
+### yt-dlp updates
+The executable checks PyPI for a newer [yt-dlp](https://github.com/yt-dlp/yt-dlp) on each start and stores it in `%LOCALAPPDATA%\MSC-Playlist-Converter\yt-dlp`. Delete that folder to go back to the bundled version. YouTube support uses the bundled [QuickJS-NG](https://github.com/quickjs-ng/quickjs) runtime.
+
 ### Supported Formats
 - **Input**: YouTube/SoundCloud URLs, Local audio files via "Local Audio" button
 - **File Types**: MP3, WAV, OGG, FLAC, AAC, M4A

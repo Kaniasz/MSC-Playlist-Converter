@@ -26,6 +26,9 @@ def main():
         "--add-data", f"{icon_path};.",                      # Include icon file in root
         "--hidden-import=PIL._tkinter_finder",               # Ensure PIL works
         "--collect-all=yt_dlp",                              # Include all yt-dlp dependencies
+        "--collect-all=yt_dlp_ejs",                          # yt-dlp's YouTube challenge scripts
+        "--copy-metadata=yt-dlp",                            # Lets the updater read the bundled version
+        "--add-data", f"{src_dir / 'resources' / 'quickjs'};quickjs",  # JavaScript runtime for yt-dlp
         "--clean",                                           # Clean PyInstaller cache
         str(main_script)
     ]
